@@ -2370,6 +2370,8 @@ def main():
 
     configs = set(args.config)
 
+    cmake_extra_extra_args = list(args.cmake_extra_args)
+
     # setup paths and directories
     # cmake_path and ctest_path can be None. For example, if a person only wants to run the tests, he/she doesn't need
     # to have cmake/ctest.
@@ -2502,6 +2504,8 @@ def main():
 
         elif args.cmake_generator is not None:
             cmake_extra_args += ["-G", args.cmake_generator]
+
+        cmake_extra_args += cmake_extra_extra_args
 
         if is_macOS():
             if (

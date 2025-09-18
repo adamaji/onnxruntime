@@ -186,6 +186,8 @@ def add_cmake_build_config_args(parser: argparse.ArgumentParser) -> None:
         "--use_vcpkg_ms_internal_asset_cache", action="store_true", help="[MS Internal] Use internal vcpkg asset cache."
     )
     parser.add_argument("--skip_submodule_sync", action="store_true", help="Skip 'git submodule update'.")
+    parser.add_argument("--cmake_extra_args", help="Extra arguments to pass to CMake (enclose in quotes).",
+                        type=lambda s: shlex.split(s))
 
 
 def add_testing_args(parser: argparse.ArgumentParser) -> None:
